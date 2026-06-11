@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Mubin Jamadar | Full Stack & AI Developer</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0b0f1a;
+      --surface: #131929;
+      --card: #1a2236;
+      --border: #2a3a5c;
+      --accent: #4f8ef7;
+      --accent2: #a78bfa;
+      --green: #34d399;
+      --text: #e2e8f0;
+      --muted: #8899bb;
+      --white: #ffffff;
+      --radius: 14px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      font-size: 15px;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 18px 6vw;
+      background: rgba(11,15,26,0.85);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 20px; font-weight: 700;
+      color: var(--white);
+    }
+    .nav-logo span { color: var(--accent); }
+    .nav-links { display: flex; gap: 32px; }
+    .nav-links a {
+      color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 500;
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--white); }
+    .nav-cta {
+      background: var(--accent); color: #fff !important;
+      padding: 8px 20px; border-radius: 8px; font-size: 13px !important;
+    }
+    .nav-cta:hover { background: #3a7af0 !important; color: #fff !important; }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex; align-items: center;
+      padding: 120px 6vw 80px;
+      position: relative; overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0; z-index: 0;
+      background:
+        radial-gradient(ellipse 60% 50% at 70% 40%, rgba(79,142,247,0.12) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 40% at 20% 70%, rgba(167,139,250,0.09) 0%, transparent 60%);
+    }
+    .hero-content { position: relative; z-index: 1; max-width: 680px; }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(79,142,247,0.12); border: 1px solid rgba(79,142,247,0.3);
+      color: var(--accent); padding: 6px 16px; border-radius: 999px;
+      font-size: 12px; font-weight: 600; letter-spacing: .05em;
+      margin-bottom: 28px; text-transform: uppercase;
+    }
+    .hero-badge::before { content: ''; width: 7px; height: 7px; background: var(--green); border-radius: 50%; animation: pulse 1.8s infinite; }
+    @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.5;transform:scale(1.4)} }
+    .hero h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(38px, 6vw, 68px);
+      font-weight: 700; line-height: 1.1;
+      color: var(--white); margin-bottom: 20px;
+    }
+    .hero h1 .line2 {
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hero-sub {
+      font-size: 17px; color: var(--muted); max-width: 520px; margin-bottom: 40px;
+    }
+    .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--accent); color: #fff;
+      padding: 13px 28px; border-radius: 10px; font-weight: 600;
+      text-decoration: none; font-size: 14px; transition: background .2s, transform .15s;
+      display: inline-block;
+    }
+    .btn-primary:hover { background: #3a7af0; transform: translateY(-2px); }
+    .btn-outline {
+      background: transparent; color: var(--text);
+      border: 1px solid var(--border); padding: 13px 28px;
+      border-radius: 10px; font-weight: 500; font-size: 14px;
+      text-decoration: none; transition: border-color .2s, transform .15s;
+      display: inline-block;
+    }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+
+    .hero-stats {
+      display: flex; gap: 40px; margin-top: 52px; flex-wrap: wrap;
+    }
+    .stat-num {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 32px; font-weight: 700; color: var(--white);
+    }
+    .stat-num span { color: var(--accent); }
+    .stat-label { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+    /* ── SECTION WRAPPER ── */
+    section { padding: 90px 6vw; }
+    .sec-label {
+      display: inline-block; font-size: 11px; font-weight: 700;
+      letter-spacing: .12em; text-transform: uppercase; color: var(--accent);
+      margin-bottom: 12px;
+    }
+    .sec-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(26px, 4vw, 40px); font-weight: 700;
+      color: var(--white); margin-bottom: 14px;
+    }
+    .sec-desc { font-size: 16px; color: var(--muted); max-width: 540px; margin-bottom: 52px; }
+
+    /* ── SKILLS ── */
+    #skills { background: var(--surface); }
+    .skills-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px;
+    }
+    .skill-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 24px;
+      transition: border-color .2s, transform .2s;
+    }
+    .skill-card:hover { border-color: var(--accent); transform: translateY(-4px); }
+    .skill-icon { font-size: 28px; margin-bottom: 12px; }
+    .skill-name {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 15px; font-weight: 600; color: var(--white); margin-bottom: 8px;
+    }
+    .skill-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .tag {
+      font-size: 11px; padding: 3px 10px; border-radius: 999px;
+      background: rgba(79,142,247,0.1); color: var(--accent); border: 1px solid rgba(79,142,247,0.2);
+    }
+    .tag.purple { background: rgba(167,139,250,0.1); color: var(--accent2); border-color: rgba(167,139,250,0.2); }
+    .tag.green { background: rgba(52,211,153,0.1); color: var(--green); border-color: rgba(52,211,153,0.2); }
+
+    /* ── PROJECTS ── */
+    .projects-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 24px;
+    }
+    .project-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius); overflow: hidden;
+      transition: border-color .2s, transform .2s;
+      display: flex; flex-direction: column;
+    }
+    .project-card:hover { border-color: var(--accent); transform: translateY(-5px); }
+    .project-header {
+      padding: 28px 28px 0;
+      display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;
+    }
+    .project-emoji { font-size: 36px; }
+    .project-status {
+      font-size: 11px; font-weight: 600; padding: 4px 12px; border-radius: 999px;
+      background: rgba(52,211,153,0.1); color: var(--green);
+      border: 1px solid rgba(52,211,153,0.2); white-space: nowrap;
+    }
+    .project-body { padding: 16px 28px 28px; flex: 1; display: flex; flex-direction: column; }
+    .project-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 18px; font-weight: 700; color: var(--white); margin-bottom: 8px;
+    }
+    .project-desc { font-size: 14px; color: var(--muted); line-height: 1.65; flex: 1; }
+    .project-stack { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; }
+    .project-links { display: flex; gap: 12px; margin-top: 20px; }
+    .proj-btn {
+      font-size: 12px; font-weight: 600; padding: 7px 16px; border-radius: 7px;
+      text-decoration: none; transition: background .2s;
+      border: 1px solid var(--border); color: var(--text);
+    }
+    .proj-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .proj-btn.primary { background: var(--accent); color: #fff; border-color: transparent; }
+    .proj-btn.primary:hover { background: #3a7af0; color: #fff; }
+
+    /* ── EXPERIENCE ── */
+    #experience { background: var(--surface); }
+    .timeline { max-width: 720px; }
+    .timeline-item {
+      display: flex; gap: 24px; margin-bottom: 40px; position: relative;
+    }
+    .timeline-item:not(:last-child)::after {
+      content: ''; position: absolute;
+      left: 19px; top: 44px; bottom: -16px; width: 2px;
+      background: var(--border);
+    }
+    .timeline-dot {
+      flex-shrink: 0; width: 40px; height: 40px; border-radius: 50%;
+      background: rgba(79,142,247,0.15); border: 2px solid var(--accent);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 16px; z-index: 1;
+    }
+    .timeline-content {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 22px 26px; flex: 1;
+    }
+    .timeline-meta {
+      display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+    .timeline-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 16px; font-weight: 700; color: var(--white);
+    }
+    .timeline-company { font-size: 13px; color: var(--accent); font-weight: 600; }
+    .timeline-date {
+      font-size: 12px; color: var(--muted); margin-left: auto;
+      background: var(--surface); padding: 3px 10px; border-radius: 999px;
+    }
+    .timeline-text { font-size: 14px; color: var(--muted); }
+    .timeline-bullets { margin-top: 10px; padding-left: 16px; }
+    .timeline-bullets li { font-size: 13px; color: var(--muted); margin-bottom: 5px; }
+
+    /* ── ABOUT ── */
+    .about-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start;
+    }
+    .about-text p { color: var(--muted); margin-bottom: 16px; font-size: 15px; }
+    .about-text strong { color: var(--text); }
+    .about-edu {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 28px;
+    }
+    .about-edu h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 16px; font-weight: 700; color: var(--white); margin-bottom: 20px;
+    }
+    .edu-item { margin-bottom: 20px; padding-bottom: 20px; border-bottom: 1px solid var(--border); }
+    .edu-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+    .edu-degree { font-size: 14px; font-weight: 600; color: var(--white); }
+    .edu-school { font-size: 13px; color: var(--accent); margin: 2px 0; }
+    .edu-year { font-size: 12px; color: var(--muted); }
+
+    /* ── CONTACT ── */
+    #contact { background: var(--surface); }
+    .contact-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start;
+    }
+    .contact-info p { color: var(--muted); font-size: 15px; margin-bottom: 28px; }
+    .contact-items { display: flex; flex-direction: column; gap: 14px; }
+    .contact-item {
+      display: flex; align-items: center; gap: 14px;
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 10px; padding: 14px 18px;
+      transition: border-color .2s;
+    }
+    .contact-item:hover { border-color: var(--accent); }
+    .contact-icon { font-size: 20px; }
+    .contact-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+    .contact-val { font-size: 14px; font-weight: 500; color: var(--text); }
+    .contact-form {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 32px;
+    }
+    .form-group { margin-bottom: 18px; }
+    .form-group label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 7px; text-transform: uppercase; letter-spacing: .05em; }
+    .form-group input,
+    .form-group textarea {
+      width: 100%; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 8px; padding: 11px 14px; color: var(--text);
+      font-family: inherit; font-size: 14px; outline: none;
+      transition: border-color .2s;
+    }
+    .form-group input:focus,
+    .form-group textarea:focus { border-color: var(--accent); }
+    .form-group textarea { resize: vertical; min-height: 110px; }
+    .form-submit {
+      width: 100%; background: var(--accent); color: #fff;
+      border: none; padding: 13px; border-radius: 9px;
+      font-family: inherit; font-size: 14px; font-weight: 600;
+      cursor: pointer; transition: background .2s;
+    }
+    .form-submit:hover { background: #3a7af0; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--bg); border-top: 1px solid var(--border);
+      padding: 28px 6vw; text-align: center;
+      font-size: 13px; color: var(--muted);
+    }
+    footer span { color: var(--accent); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .about-grid, .contact-grid { grid-template-columns: 1fr; }
+      .hero-stats { gap: 24px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Mubin<span>.</span>dev</div>
+  <div class="nav-links">
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#experience">Experience</a>
+    <a href="#about">About</a>
+    <a href="#contact" class="nav-cta">Hire Me</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-badge">Available for New Opportunities</div>
+    <h1>
+      Hi, I'm Mubin Jamadar<br>
+      <span class="line2">Full Stack & AI Developer</span>
+    </h1>
+    <p class="hero-sub">
+      I build scalable web applications and AI-powered products using Next.js, Python, and LLM integrations. Based in Pune, India — open to remote roles worldwide.
+    </p>
+    <div class="hero-btns">
+      <a href="#projects" class="btn-primary">View My Projects</a>
+      <a href="#contact" class="btn-outline">Contact Me</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">5<span>+</span></div>
+        <div class="stat-label">Projects Delivered</div>
+      </div>
+      <div>
+        <div class="stat-num">2<span>+</span></div>
+        <div class="stat-label">Years Experience</div>
+      </div>
+      <div>
+        <div class="stat-num">3<span>+</span></div>
+        <div class="stat-label">Tech Stacks</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="sec-label">What I Work With</div>
+  <h2 class="sec-title">Technical Skills</h2>
+  <p class="sec-desc">A range of modern tools and frameworks I use to ship production-ready software.</p>
+  <div class="skills-grid">
+
+    <div class="skill-card">
+      <div class="skill-icon">⚛️</div>
+      <div class="skill-name">Frontend Development</div>
+      <div style="font-size:13px;color:var(--muted)">Building responsive, fast, and accessible UIs with modern frameworks.</div>
+      <div class="skill-tags">
+        <span class="tag">React.js</span>
+        <span class="tag">Next.js</span>
+        <span class="tag">Tailwind CSS</span>
+        <span class="tag">HTML5 / CSS3</span>
+        <span class="tag">JavaScript</span>
+      </div>
+    </div>
+
+    <div class="skill-card">
+      <div class="skill-icon">🐍</div>
+      <div class="skill-name">Backend Development</div>
+      <div style="font-size:13px;color:var(--muted)">Developing robust APIs and server-side logic using Python and Node.js.</div>
+      <div class="skill-tags">
+        <span class="tag purple">Python</span>
+        <span class="tag purple">FastAPI</span>
+        <span class="tag purple">Node.js</span>
+        <span class="tag purple">REST APIs</span>
+        <span class="tag purple">Express.js</span>
+      </div>
+    </div>
+
+    <div class="skill-card">
+      <div class="skill-icon">🤖</div>
+      <div class="skill-name">AI / LLM Integration</div>
+      <div style="font-size:13px;color:var(--muted)">Integrating large language models and building GenAI-powered features.</div>
+      <div class="skill-tags">
+        <span class="tag green">OpenAI API</span>
+        <span class="tag green">LangChain</span>
+        <span class="tag green">Prompt Engineering</span>
+        <span class="tag green">RAG</span>
+      </div>
+    </div>
+
+    <div class="skill-card">
+      <div class="skill-icon">🗄️</div>
+      <div class="skill-name">Database & Cloud</div>
+      <div style="font-size:13px;color:var(--muted)">Managing data storage and deploying applications on cloud platforms.</div>
+      <div class="skill-tags">
+        <span class="tag">MongoDB</span>
+        <span class="tag">PostgreSQL</span>
+        <span class="tag">MySQL</span>
+        <span class="tag">Firebase</span>
+        <span class="tag">Vercel</span>
+      </div>
+    </div>
+
+    <div class="skill-card">
+      <div class="skill-icon">🛠️</div>
+      <div class="skill-name">Tools & DevOps</div>
+      <div style="font-size:13px;color:var(--muted)">Using industry-standard tools for version control and deployment pipelines.</div>
+      <div class="skill-tags">
+        <span class="tag purple">Git / GitHub</span>
+        <span class="tag purple">Docker</span>
+        <span class="tag purple">VS Code</span>
+        <span class="tag purple">Postman</span>
+      </div>
+    </div>
+
+    <div class="skill-card">
+      <div class="skill-icon">💊</div>
+      <div class="skill-name">Domain Experience</div>
+      <div style="font-size:13px;color:var(--muted)">Built solutions for healthcare and pharmaceutical industries (D.Pharm background).</div>
+      <div class="skill-tags">
+        <span class="tag green">HealthTech</span>
+        <span class="tag green">Pharma</span>
+        <span class="tag green">Document Automation</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="sec-label">What I've Built</div>
+  <h2 class="sec-title">Featured Projects</h2>
+  <p class="sec-desc">Real-world applications built with a focus on functionality, clean code, and user experience.</p>
+  <div class="projects-grid">
+
+    <div class="project-card">
+      <div class="project-header">
+        <div class="project-emoji">🤖</div>
+        <span class="project-status">✓ Completed</span>
+      </div>
+      <div class="project-body">
+        <div class="project-title">AI Chat Assistant (GenAI App)</div>
+        <div class="project-desc">
+          A full-stack AI-powered chat application built with Next.js and OpenAI's GPT API. Features streaming responses, conversation history, prompt templates, and a clean chat UI. Supports system-level prompting and context management across turns.
+        </div>
+        <div class="project-stack">
+          <span class="tag">Next.js</span>
+          <span class="tag">OpenAI API</span>
+          <span class="tag purple">TypeScript</span>
+          <span class="tag green">Vercel</span>
+        </div>
+        <div class="project-links">
+          <a href="#" class="proj-btn primary">Live Demo</a>
+          <a href="#" class="proj-btn">Source Code</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-header">
+        <div class="project-emoji">💊</div>
+        <span class="project-status">✓ Completed</span>
+      </div>
+      <div class="project-body">
+        <div class="project-title">Pharma Product Portal</div>
+        <div class="project-desc">
+          A responsive product information portal for a pharmaceutical company (Snetu Lifecare — Matrizen Division). Includes an interactive product catalogue, downloadable brochures, doctor-targeted RTM tools, and a branded presentation system.
+        </div>
+        <div class="project-stack">
+          <span class="tag">HTML/CSS/JS</span>
+          <span class="tag purple">Node.js</span>
+          <span class="tag green">PPTX Automation</span>
+        </div>
+        <div class="project-links">
+          <a href="#" class="proj-btn primary">Live Demo</a>
+          <a href="#" class="proj-btn">Source Code</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-header">
+        <div class="project-emoji">📄</div>
+        <span class="project-status">✓ Completed</span>
+      </div>
+      <div class="project-body">
+        <div class="project-title">Resume & Document Generator</div>
+        <div class="project-desc">
+          A Python-based document automation tool that dynamically generates professional .docx and .pdf resumes from structured data. Supports custom templates, table formatting, and font styling — built for HR and career platforms.
+        </div>
+        <div class="project-stack">
+          <span class="tag purple">Python</span>
+          <span class="tag purple">python-docx</span>
+          <span class="tag">PDF Generation</span>
+          <span class="tag green">Automation</span>
+        </div>
+        <div class="project-links">
+          <a href="#" class="proj-btn primary">Live Demo</a>
+          <a href="#" class="proj-btn">Source Code</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-header">
+        <div class="project-emoji">🛒</div>
+        <span class="project-status">✓ Completed</span>
+      </div>
+      <div class="project-body">
+        <div class="project-title">E-Commerce Web App</div>
+        <div class="project-desc">
+          A full-featured e-commerce platform with product listings, cart management, user authentication (JWT), order tracking, and an admin dashboard. Built with React frontend and Node/Express backend, MongoDB for storage.
+        </div>
+        <div class="project-stack">
+          <span class="tag">React.js</span>
+          <span class="tag purple">Node.js</span>
+          <span class="tag purple">MongoDB</span>
+          <span class="tag green">JWT Auth</span>
+        </div>
+        <div class="project-links">
+          <a href="#" class="proj-btn primary">Live Demo</a>
+          <a href="#" class="proj-btn">Source Code</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-header">
+        <div class="project-emoji">📊</div>
+        <span class="project-status">✓ Completed</span>
+      </div>
+      <div class="project-body">
+        <div class="project-title">REST API Dashboard</div>
+        <div class="project-desc">
+          A developer-focused API management dashboard where users can test, monitor, and log REST API calls in real time. Built with FastAPI (Python) backend and React frontend, with Postman-style request builder and response viewer.
+        </div>
+        <div class="project-stack">
+          <span class="tag purple">FastAPI</span>
+          <span class="tag">React.js</span>
+          <span class="tag">PostgreSQL</span>
+          <span class="tag green">REST APIs</span>
+        </div>
+        <div class="project-links">
+          <a href="#" class="proj-btn primary">Live Demo</a>
+          <a href="#" class="proj-btn">Source Code</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-header">
+        <div class="project-emoji">🧠</div>
+        <span class="project-status">In Progress</span>
+      </div>
+      <div class="project-body">
+        <div class="project-title">RAG Knowledge Base Bot</div>
+        <div class="project-desc">
+          A Retrieval-Augmented Generation (RAG) chatbot that answers questions from uploaded documents. Uses LangChain, OpenAI embeddings, and a vector database to retrieve relevant chunks and generate accurate, sourced answers.
+        </div>
+        <div class="project-stack">
+          <span class="tag green">LangChain</span>
+          <span class="tag green">OpenAI</span>
+          <span class="tag purple">Python</span>
+          <span class="tag">Vector DB</span>
+        </div>
+        <div class="project-links">
+          <a href="#" class="proj-btn primary">Live Demo</a>
+          <a href="#" class="proj-btn">Source Code</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="sec-label">Work History</div>
+  <h2 class="sec-title">Experience</h2>
+  <p class="sec-desc">Professional roles where I've delivered real impact through code and technology.</p>
+  <div class="timeline">
+
+    <div class="timeline-item">
+      <div class="timeline-dot">💼</div>
+      <div class="timeline-content">
+        <div class="timeline-meta">
+          <div>
+            <div class="timeline-title">Software Developer</div>
+            <div class="timeline-company">Microline Information Systems</div>
+          </div>
+          <div class="timeline-date">Jun 2025 – Present</div>
+        </div>
+        <div class="timeline-text">Working on full-stack web applications and automation tools for enterprise clients.</div>
+        <ul class="timeline-bullets">
+          <li>Built and maintained REST APIs using Python and Node.js</li>
+          <li>Developed frontend features with React and Next.js</li>
+          <li>Automated document and report generation pipelines</li>
+          <li>Integrated third-party APIs and AI services for client projects</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot">🌿</div>
+      <div class="timeline-content">
+        <div class="timeline-meta">
+          <div>
+            <div class="timeline-title">Web Developer – Freelance</div>
+            <div class="timeline-company">Snetu Lifecare (Matrizen Division)</div>
+          </div>
+          <div class="timeline-date">2024 – 2025</div>
+        </div>
+        <div class="timeline-text">Developed digital tools and branded content for a health and wellness pharmaceutical company.</div>
+        <ul class="timeline-bullets">
+          <li>Created interactive product portals and presentation decks</li>
+          <li>Built RTM invitation systems and branded collateral using HTML/CSS</li>
+          <li>Automated PowerPoint generation using Node.js and pptxgenjs</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="sec-label">Who I Am</div>
+  <h2 class="sec-title">About Me</h2>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>
+        I'm <strong>Mubin Yaseen Jamadar</strong>, a Full Stack Developer and AI enthusiast based in <strong>Pune, India</strong>. I specialize in building web applications that are fast, scalable, and genuinely useful.
+      </p>
+      <p>
+        My background is a bit unusual — I hold a <strong>D.Pharm</strong> alongside a <strong>BCA</strong>, which means I bring both technical depth and real-world healthcare domain knowledge to the products I build. I've applied this in projects for pharma companies, document automation, and health-tech platforms.
+      </p>
+      <p>
+        Currently, I'm focused on the intersection of <strong>web development and Generative AI</strong> — building LLM-powered tools using OpenAI, LangChain, and modern Python frameworks. I'm actively seeking a <strong>remote Full Stack AI Developer</strong> role where I can keep pushing that boundary.
+      </p>
+      <p>
+        When I'm not coding, I'm exploring new AI papers, building side projects, and contributing to open-source tools.
+      </p>
+    </div>
+    <div class="about-edu">
+      <h3>🎓 Education</h3>
+      <div class="edu-item">
+        <div class="edu-degree">Bachelor of Computer Applications (BCA)</div>
+        <div class="edu-school">Intellectual Institute of Management & Studies, Delhi</div>
+        <div class="edu-year">Completed</div>
+      </div>
+      <div class="edu-item">
+        <div class="edu-degree">Diploma in Pharmacy (D.Pharm)</div>
+        <div class="edu-school">Sets Rural College of Pharmacy, Kagwad</div>
+        <div class="edu-year">Completed</div>
+      </div>
+      <div style="margin-top:24px;">
+        <div class="sec-label" style="margin-bottom:10px;">Currently Seeking</div>
+        <div style="background:rgba(79,142,247,0.08);border:1px solid rgba(79,142,247,0.2);border-radius:10px;padding:16px;">
+          <div style="font-size:14px;font-weight:600;color:var(--white);">Remote – Full Stack AI Developer</div>
+          <div style="font-size:13px;color:var(--muted);margin-top:4px;">Next.js · Python · OpenAI · LangChain · LLMs</div>
+          <div style="margin-top:10px;"><span class="tag green">Open to Opportunities</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="sec-label">Get In Touch</div>
+  <h2 class="sec-title">Contact Me</h2>
+  <div class="contact-grid">
+    <div class="contact-info">
+      <p>I'm currently available for freelance projects and full-time remote roles. Drop a message and I'll get back to you within 24 hours.</p>
+      <div class="contact-items">
+        <div class="contact-item">
+          <div class="contact-icon">📧</div>
+          <div>
+            <div class="contact-label">Email</div>
+            <div class="contact-val">mubinjamadar33@gmail.com</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📍</div>
+          <div>
+            <div class="contact-label">Location</div>
+            <div class="contact-val">Pune, Maharashtra, India</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">💼</div>
+          <div>
+            <div class="contact-label">Current Role</div>
+            <div class="contact-val">Software Developer @ Microline Information Systems</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">🌐</div>
+          <div>
+            <div class="contact-label">Open To</div>
+            <div class="contact-val">Remote Full Stack / AI Developer Roles</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="contact-form">
+      <div class="form-group">
+        <label>Your Name</label>
+        <input type="text" placeholder="John Doe" />
+      </div>
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" placeholder="john@company.com" />
+      </div>
+      <div class="form-group">
+        <label>Subject</label>
+        <input type="text" placeholder="Job Opportunity / Project Inquiry" />
+      </div>
+      <div class="form-group">
+        <label>Message</label>
+        <textarea placeholder="Tell me about the role or project..."></textarea>
+      </div>
+      <button class="form-submit">Send Message →</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  Built with ❤️ by <span>Mubin Jamadar</span> · Pune, India · mubinjamadar33@gmail.com
+</footer>
+
+</body>
+</html>
